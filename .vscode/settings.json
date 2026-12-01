@@ -1,4 +1,6 @@
 {
   "clangd.arguments": ["--header-insertion=never"],
-  "files.associations": { "*.hpp": "cpp" }
+  "files.associations": { "*.hpp": "cpp" },
+  "editor.inlayHints.enabled": "offUnlessPressed",
+  "discord.suppressNotifications": true
 }

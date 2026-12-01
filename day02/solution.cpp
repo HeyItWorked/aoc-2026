@@ -4,11 +4,11 @@
 
 using namespace std;
 
-long long part1([[maybe_unused]] const vector<string>& lines) {
+long long part1(const vector<string>& lines) {
     return 0;
 }
 
-long long part2([[maybe_unused]] const vector<string>& lines) {
+long long part2(const vector<string>& lines) {
     return 0;
 }
 

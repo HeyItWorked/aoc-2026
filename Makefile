@@ -1,6 +1,6 @@
 CXX      := clang++
-CXXFLAGS := -std=c++20 -O2 -Wall -Wextra -Wpedantic -Icommon
-DBGFLAGS := -std=c++20 -O0 -g -Wall -Wextra -Wpedantic -Icommon -fsanitize=address,undefined
+CXXFLAGS := -std=c++20 -O2 -Wall -Wextra -Wpedantic -Wno-unused-parameter -Icommon
+DBGFLAGS := -std=c++20 -O0 -g -Wall -Wextra -Wpedantic -Wno-unused-parameter -Icommon -fsanitize=address,undefined
 
 DAY ?= 01
 # Accept DAY=1 as well as DAY=01.
