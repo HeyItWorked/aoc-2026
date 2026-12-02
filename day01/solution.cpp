@@ -8,14 +8,18 @@ bool by_count_desc(const pair<long long, int>& a, const pair<long long, int>& b)
     return a.second > b.second;
 }
 
-long long part1(const vector<string>& lines) {
+vector<pair<long long, int>> sorted_counts(const vector<string>& lines){
     unordered_map<long long, int> count;
     for (const auto& line: lines){
         count[stoll(line)]++;
     }
     vector<pair<long long, int>> v(count.begin(), count.end());
-
     sort(v.begin(), v.end(), by_count_desc);
+    return v;
+}
+
+long long part1(const vector<string>& lines) {
+    auto v = sorted_counts(lines);
 
     // for (const auto& p : v) {
     //     cerr << p.first << " -> " << p.second << '\n';
@@ -25,7 +29,9 @@ long long part1(const vector<string>& lines) {
 }
 
 long long part2(const vector<string>& lines) {
-    return 0;
+    auto v = sorted_counts(lines);
+    size_t n = v.size();
+    return v[n - 1].first * v[n - 2].first * v[n - 3].first;
 }
 
 int main(int argc, char** argv) {
