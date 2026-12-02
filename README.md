@@ -12,6 +12,7 @@ Every day has its own folder with a starter `solution.cpp`. Open one and start w
 
 ```sh
 make example DAY=1   # against the example
+make example2 DAY=1  # against dayNN/example2.txt, when part 2 has its own example
 make run DAY=1       # against your real input
 make debug DAY=1     # -O0 -g with ASan + UBSan, on the real input
 ```
@@ -24,6 +25,7 @@ make debug DAY=1     # -O0 -g with ASan + UBSan, on the real input
 |---|---|
 | `dayNN/solution.cpp` | Your solution. Both parts get the input file as a list of lines |
 | `dayNN/example.txt` | The puzzle's example input (starts empty) |
+| `dayNN/example2.txt` | Part 2's example, only when it differs from part 1's (create it yourself) |
 | `dayNN/input.txt` | Your personal input. Git ignores it |
 | `common/aoc.hpp` | Shared helpers: `read_lines`, `read_all`, `split`, `ints` |
 | `build/` | Compiled binaries. Git ignores it |

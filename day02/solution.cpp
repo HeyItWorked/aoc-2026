@@ -4,11 +4,12 @@
 
 using namespace std;
 
-long long part1(const vector<string>& lines) {
+// Total distance the robot travels following `program`.
+long long distance(const string& program) {
     const string& order = "roygbv";
 
     // robot starts at red always
-    const string s = "r" + lines[0];
+    const string s = "r" + program;
     long long total = 0;
     for (size_t i = 1; i < s.size(); i++) {
         char prev = s[i - 1];
@@ -23,8 +24,22 @@ long long part1(const vector<string>& lines) {
     return total;
 }
 
+long long part1(const vector<string>& lines) {
+    return distance(lines[0]);
+}
+
 long long part2(const vector<string>& lines) {
-    return 0;
+    // start on red, then walk backwards around the clock
+    const string back_order = "rvbgyo";
+    const string& program = lines[0];
+
+    string rearranged;
+    for (char c : back_order) {
+        long long n = count(program.begin(), program.end(), c);
+        rearranged += string(n, c);
+    }
+
+    return distance(rearranged);
 }
 
 int main(int argc, char** argv) {
